@@ -1,9 +1,14 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2020.6.6)  12 APR 2026 12:03
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2020.6.6)  25 OCT 2026 07:44
 entering extended mode
- \write18 enabled.
+ restricted \write18 enabled.
  %&-line parsing enabled.
-**Spot_assay.tex
-(./Spot_assay.tex
+**/home/robert/Research/Manuscripts/My_manuscripts/23-09-Chromatin_remodeler_Im
+pact_on_MRX_nicking/Data_Analyses_and_Figures/exo1_sgs1_fun30_spot_assays/fun30
+_exo1_sgs1/version_2/Spot_assay.tex
+
+(/home/robert/Research/Manuscripts/My_manuscripts/23-09-Chromatin_remodeler_Imp
+act_on_MRX_nicking/Data_Analyses_and_Figures/exo1_sgs1_fun30_spot_assays/fun30_
+exo1_sgs1/version_2/Spot_assay.tex
 LaTeX2e <2020-02-02> patch level 5
 L3 programming layer <2020-06-03>
 (/usr/local/texlive/2020/texmf-dist/tex/latex/standalone/standalone.cls
@@ -11,7 +16,7 @@ Document Class: standalone 2018/03/26 v1.3a Class to compile TeX sub-files stan
 dalone
 (/usr/local/texlive/2020/texmf-dist/tex/latex/tools/shellesc.sty
 Package: shellesc 2019/11/08 v1.0c unified shell escape interface for LaTeX
-Package shellesc Info: Unrestricted shell escape enabled on input line 75.
+Package shellesc Info: Restricted shell escape enabled on input line 77.
 )
 (/usr/local/texlive/2020/texmf-dist/tex/generic/iftex/ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
@@ -476,13 +481,13 @@ LaTeX Font Info:    Font shape `OT1/phv/b/n' will be
 {/usr/local/texlive/2020/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <./photo
 s/YPD.jpg> <./photos/CPT.jpg>] (./Spot_assay.aux) ) 
 Here is how much of TeX's memory you used:
- 12209 strings out of 481664
- 251103 string characters out of 5923715
- 457443 words of memory out of 5000000
+ 12210 strings out of 481664
+ 251632 string characters out of 5923715
+ 457442 words of memory out of 5000000
  27829 multiletter control sequences out of 15000+600000
  540346 words of font info for 38 fonts, out of 8000000 for 9000
  398 hyphenation exceptions out of 8191
- 68i,7n,68p,416b,663s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 68i,7n,68p,593b,663s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/local/texlive/2020/tex
 mf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/texlive/2020/texmf-dist/fonts/t
 ype1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2020/texmf-dist/fonts/typ
@@ -490,7 +495,7 @@ e1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/
 urw/helvetic/uhvb8a.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/urw/hel
 vetic/uhvr8a.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/urw/helvetic/u
 hvro8a.pfb>
-Output written on Spot_assay.pdf (1 page, 222438 bytes).
+Output written on Spot_assay.pdf (1 page, 222441 bytes).
 PDF statistics:
  34 PDF objects out of 1000 (max. 8388607)
  23 compressed objects within 1 object stream

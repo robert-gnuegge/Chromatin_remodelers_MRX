@@ -31,7 +31,7 @@
 		% strains
 		\pgfmathsetmacro{\Start}{0.12}
 		\pgfmathsetmacro{\Sep}{0.155}
-		\foreach[count=\i] \strain in {WT, \textit{fun30$\Delta$}, \textit{fun30$\Delta$ exo1$\Delta$}, \textit{fun30$\Delta$ sgs1$\Delta$}, \textit{exo1$\Delta$ sgs1$\Delta$}, \textit{fun30$\Delta$ exo1$\Delta$ sgs1$\Delta$}}{
+		\foreach[count=\i] \strain in {WT, \textit{fun30$\Delta$}, \textit{exo1$\Delta$ fun30$\Delta$}, \textit{sgs1$\Delta$ fun30$\Delta$}, \textit{exo1$\Delta$ sgs1$\Delta$}, \textit{exo1$\Delta$ sgs1$\Delta$ fun30$\Delta$}}{
 			\pgfmathsetmacro{\x}{\Start+(\i-1)*\Sep}
 			\path ($(YPD.north west)!\x!(YPD.south west)$) node[xshift=-\LabelSep, anchor=east] {\strain};
 		}

@@ -190,7 +190,7 @@ dev.off()
 GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/Shape_impact/fun30_MWG_preference.pdf")
 
 # both -------------------------------------------------------------------
-pdf(file = "tmp.pdf", width = 8, height = 2.75)
+pdf(file = "tmp.pdf", width = 6.5, height = 2.75)
 par(cex = 1, mar = c(5.1, 4.1, 4.1, 2.1) - c(2.3, 0.2, 4, 2), tcl = -0.25, mgp = c(2.5, 0.5, 0), las = 1)
 
 plot(x = 1:70, y = rep(NA, 70), ylim = range(c(WT$MGW, WT_bg$MGW, fun30$MGW, fun30_bg$MGW), na.rm = TRUE),
@@ -205,9 +205,9 @@ points(x = 1:70, y = WT_bg$MGW, type = "l", lty = "dashed")
 points(x = 1:70, y = fun30_bg$MGW, type = "l", lty = "dashed", col = JFly_colors[2])
 
 Leg_txt <- c(expression(italic("FUN30")~"background"), expression(italic("FUN30")~"observed"))
-legend(x = "bottomleft", legend = Leg_txt, lty = c("dashed", "solid"), bty = "n", inset = 0.03)
+legend(x = "topleft", legend = Leg_txt, lty = c("dashed", "solid"), bty = "n", inset = 0.0)
 Leg_txt <- c(expression(italic("fun30"*Delta)~"background"), expression(italic("fun30"*Delta)~"observed"))
-legend(x = "bottomright", legend = Leg_txt, lty = c("dashed", "solid"), col = JFly_colors[2],  bty = "n", inset = 0.03)
+legend(x = "topright", legend = Leg_txt, lty = c("dashed", "solid"), col = JFly_colors[2],  bty = "n", inset = 0.0)
 
 dev.off()
-GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/Shape_impact/WT_and_fun30_MWG_preference.pdf")
+GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/Shape_impact/WT_and_fun30_MWG_preference_rev.pdf")

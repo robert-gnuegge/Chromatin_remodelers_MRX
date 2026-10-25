@@ -222,7 +222,7 @@ dev.off()
 GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/Melting_impact/fun30_melting_preference_15bp.pdf")
 
 # both -------------------------------------------------------------------
-pdf(file = "tmp.pdf", width = 8, height = 2.75)
+pdf(file = "tmp.pdf", width = 6.5, height = 2.75)
 par(cex = 1, mar = c(5.1, 4.1, 4.1, 2.1) - c(2.3, 0.5, 4, 2), tcl = -0.25, mgp = c(2.5, 0.5, 0), las = 1)
 
 plot(x = 1:70, y = rep(NA, 70), ylim = range(c(WT$Tm_15bp, WT_bg$Tm_15bp, fun30$Tm_15bp, fun30_bg$Tm_15bp)),
@@ -237,9 +237,9 @@ points(x = 1:70, y = WT_bg$Tm_15bp, type = "l", lty = "dashed")
 points(x = 1:70, y = fun30_bg$Tm_15bp, type = "l", lty = "dashed", col = JFly_colors[2])
 
 Leg_txt <- c(expression(italic("FUN30")~"background"), expression(italic("FUN30")~"observed"))
-legend(x = "bottomleft", legend = Leg_txt, lty = c("dashed", "solid"), bty = "n", inset = 0.03)
+legend(x = "bottomleft", legend = Leg_txt, lty = c("dashed", "solid"), bty = "n", inset = 0.0)
 Leg_txt <- c(expression(italic("fun30"*Delta)~"background"), expression(italic("fun30"*Delta)~"observed"))
-legend(x = "bottomright", legend = Leg_txt, lty = c("dashed", "solid"), col = JFly_colors[2],  bty = "n", inset = 0.03)
+legend(x = "bottomright", legend = Leg_txt, lty = c("dashed", "solid"), col = JFly_colors[2],  bty = "n", inset = 0.0)
 
 dev.off()
-GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/Melting_impact/WT_and_fun30_melting_preference_15bp.pdf")
+GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/Melting_impact/WT_and_fun30_melting_preference_15bp_rev.pdf")
