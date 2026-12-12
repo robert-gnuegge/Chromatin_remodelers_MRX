@@ -8,6 +8,7 @@
 source(file = "../Src/JFly_colors.R")
 source(file = "../Src/Misc_helper_functions.R")
 
+library(car)
 
 # read and process data ----------------------------------------------------
 raw_data <- read.table(file = "01_Raw_data/Survival_data.txt", header = TRUE)
@@ -63,11 +64,14 @@ arrows(x0 = x,
 shapiro.test(x = raw_data$survival[raw_data$Strain == "exo1 sgs1"])  # p = 0.3313
 shapiro.test(x = raw_data$survival[raw_data$Strain == "exo1 sgs1 fun30"])  # p = 0.1041
 
+# are the variances of the two groups homogeneous?
+leveneTest(survival ~ Strain, data = raw_data) # p = 0.93
+
 # add p-value
-test_results <- t.test(x = raw_data$survival[raw_data$Strain == "exo1 sgs1"], y = raw_data$survival[raw_data$Strain == "exo1 sgs1 fun30"], alternative = "greater")
+test_results <- t.test(x = raw_data$survival[raw_data$Strain == "exo1 sgs1"], y = raw_data$survival[raw_data$Strain == "exo1 sgs1 fun30"], var.equal = TRUE)
 y <- 93
 segments(x0 = x[1], y0 = y, x1 = x[2], y1 = y, xpd = TRUE)
-text(x = mean(x), y = y, labels = paste0("p = ", round(x = test_results$p.value, digits = 3), " "), pos = 3, offset = 0.4, xpd = TRUE)
+text(x = mean(x), y = y, labels = paste0("p = ", round(x = test_results$p.value, digits = 4), "   "), pos = 3, offset = 0.4, xpd = TRUE)
 
 dev.off()
 GS_embed_fonts(input = "tmp.pdf", output = "04_Plots/ade2_recombination_assay.pdf")
