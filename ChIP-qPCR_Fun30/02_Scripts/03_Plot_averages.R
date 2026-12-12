@@ -91,10 +91,21 @@ GS_embed_fonts(input = "tmp.pdf", output = paste0(plot_dir, "Legend_horiz.pdf"))
 avg <- avg_data[avg_data$strain %in% strains & avg_data$primers == "oRG50_oRG51", ]
 raw <- raw_data[raw_data$strain %in% strains & raw_data$primers == "oRG50_oRG51", ]
 
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 0), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 1), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 2), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 4), alternative = c("greater"))
+# are the data normally distributed?
+shapiro.test(x = raw$mean[raw$strain == "MRE11" & raw$time == 0]) # p = 0.4873
+shapiro.test(x = raw$mean[raw$strain == "MRE11" & raw$time == 1]) # p = 0.8151
+shapiro.test(x = raw$mean[raw$strain == "MRE11" & raw$time == 2]) # p = 0.03248 (!)
+shapiro.test(x = raw$mean[raw$strain == "MRE11" & raw$time == 4]) # p = 0.1671
+shapiro.test(x = raw$mean[raw$strain == "mre11-nd" & raw$time == 0]) # p = 0.4838
+shapiro.test(x = raw$mean[raw$strain == "mre11-nd" & raw$time == 1]) # p = 0.06704
+shapiro.test(x = raw$mean[raw$strain == "mre11-nd" & raw$time == 2]) # p = 0.9743
+shapiro.test(x = raw$mean[raw$strain == "mre11-nd" & raw$time == 4]) # p = 0.7447
+
+# as one of the data groups are not normally distributed, let's use the Wilcoxon rank-sum test!
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 0)) # p-value = 0.7447
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 1)) # p-value = 0.1
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 2)) # p-value = 0.1
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 4)) # p-value = 0.1
 
 my_plot(avg_data = avg, raw_data = raw, y_range = c(0, 0.0048), 
         strains = strains, colors = MyColors, file_name = paste0(plot_dir, "Percent_input_98_bp.pdf"))
@@ -103,10 +114,12 @@ my_plot(avg_data = avg, raw_data = raw, y_range = c(0, 0.0048),
 avg <- avg_data[avg_data$strain %in% strains & avg_data$primers == "oRG52_oRG53", ]
 raw <- raw_data[raw_data$strain %in% strains & raw_data$primers == "oRG52_oRG53", ]
 
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 0), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 1), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 2), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 4), alternative = c("greater"))
+
+# for consistency, let's again use a Wilcoxon rank-sum test
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 0)) # p-value = 0.4
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 1)) # p-value = 0.1
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 2)) # p-value = 0.1
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 4)) # p-value = 0.1
 
 my_plot(avg_data = avg, raw_data = raw, y_range = c(0, 0.0048),
         strains = strains, colors = MyColors, file_name = paste0(plot_dir, "Percent_input_647_bp.pdf"))
@@ -115,10 +128,10 @@ my_plot(avg_data = avg, raw_data = raw, y_range = c(0, 0.0048),
 avg <- avg_data[avg_data$strain %in% strains & avg_data$primers == "oRG54_oRG55", ]
 raw <- raw_data[raw_data$strain %in% strains & raw_data$primers == "oRG54_oRG55", ]
 
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 0), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 1), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 2), alternative = c("greater"))
-wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 4), alternative = c("greater"))
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 0), alternative = c("greater")) # p-value = 0.5
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 1), alternative = c("greater")) # p-value = 0.65
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 2), alternative = c("greater")) # p-value = 0.5
+wilcox.test(mean ~ strain, data = raw, subset = (raw$time == 4), alternative = c("greater")) # p-value = 0.05
 
 my_plot(avg_data = avg, raw_data = raw, y_range = c(0, 0.0048),
         strains = strains, colors = MyColors, file_name = paste0(plot_dir, "Percent_input_ADH1.pdf"))
